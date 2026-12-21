@@ -1,0 +1,40 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Databases\\Opdrachten\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Databases\\Opdrachten\\SQL_H04_50_oefeningen.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SQL_H04_50_oefeningen.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3eb44d79-dda1-4580-b810-0808975173e4}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "SQL_H04_50_oefeningen.sql - (local)\\SQLEXPRESS.master (DANIEL\\danie (94))",
+              "DocumentMoniker": "D:\\Databases\\Opdrachten\\SQL_H04_50_oefeningen.sql",
+              "RelativeDocumentMoniker": "SQL_H04_50_oefeningen.sql",
+              "ToolTip": "D:\\Databases\\Opdrachten\\SQL_H04_50_oefeningen.sql - (local)\\SQLEXPRESS.master (DANIEL\\danie (94))",
+              "RelativeToolTip": "SQL_H04_50_oefeningen.sql - (local)\\SQLEXPRESS.master (DANIEL\\danie (94))",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-10-31T15:29:20.169Z",
+              "EditorCaption": " - (local)\\SQLEXPRESS.master (DANIEL\\danie (94))"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
