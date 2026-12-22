@@ -70,23 +70,31 @@
 --   d) Een vlag die aangeeft of een student al dan niet geslaagd is (0, 1 of NULL).
 --   e) Een globaal unieke sleutel die automatisch gegenereerd wordt met NEWID().
 -- Antwoord:
---   a) ...
---   b) ...
---   c) ...
---   d) ...
---   e) ...
+--   a) Decimal of Numeric
+--   b) Char(2)
+--   c) nvarchar(50)
+--   d) bit
+--   e) Uniqueidentifier
 
 
 -- Oefening 1.3 - Verwerkingsvolgorde van SELECT (H04.2)
 -- Zet deze 6 clausules in de volgorde waarin SQL Server ze intern verwerkt (1 t.e.m. 6):
 --   HAVING | SELECT | WHERE | FROM/JOIN | ORDER BY | GROUP BY
 -- Leg daarna uit:
---   a) Waarom mag je geen aggregaatfunctie (bv. COUNT(*)) gebruiken in een WHERE-clausule?
+--   a) Waarom mag je geen aggregaatfuncties (bv. COUNT(*)) gebruiken in een WHERE-clausule?
 --   b) Waarom werkt een kolomalias uit SELECT wél in ORDER BY, maar niet in WHERE?
 -- Antwoord:
---   Volgorde: ...
---   a) ...
---   b) ...
+--      Volgorde:
+--      FROM / JOIN
+--      WHERE
+--      GROUP BY
+--      HAVING
+--      SELECT
+--      ORDER BY
+--   a) Je mag geen aggregaatfuncties zoals COUNT(*), SUM() of AVG()
+--      gebruiken in een WHERE-clausule omdat WHERE wordt uitgevoerd
+--      vóórdat de rijen worden gegroepeerd en samengevat.
+--   b) de order of execution is select 1 van de laatste dingen die uitgevoerd wordt vandaar dat where niet gebruikt kan worden hiervoor.
 
 
 -- Oefening 1.4 - View, Stored Procedure, Scalar UDF, Inline TVF of Trigger? (H10.4 & H11)
@@ -97,10 +105,10 @@
 --   c) Je wilt een reeks statements verpakken die een nieuw boek toevoegt én een foutcode teruggeeft.
 --   d) Je wilt automatisch verhinderen dat iemand een boek toevoegt met een toekomstig uitgiftejaar.
 -- Antwoord:
---   a) ...
---   b) ...
---   c) ...
---   d) ...
+--   a) Scalar UDF
+--   b) view
+--   c) Stored Procedure
+--   d) trigger
 
 
 /* ============================================================================
@@ -123,7 +131,7 @@ GO
 
 GO
 
--- Oefening 2.2 - WHERE met LIKE wildcards (_ en %), IN en haakjes
+-- Oefening 2.2 - WHERE met LIKE-wildcards (_ en %), IN en haakjes
 -- Geef een alfabetische lijst (op lastname, firstname) van alle klanten uit 'Brugge' of 'Gent'
 -- waarvan de voornaam uit exact 4 tekens bestaat OF de familienaam begint met 'Van'.
 -- Let op de voorrang van AND en OR!
@@ -374,17 +382,17 @@ GO
 -- Oefening 5.2 - Tabellen maken met alle 6 constraint-types
 -- Maak in ShopDB twee tabellen aan:
 --   1) Klanten:
---        - klantId          : INT, IDENTITY, NOT NULL, Primary Key (tabelconstraint pk_Klanten)
---        - naam             : NVARCHAR(50), NOT NULL
---        - email            : NVARCHAR(100), NOT NULL, UNIQUE (constraint uq_Klanten_email)
---        - klantCode        : UNIQUEIDENTIFIER, NOT NULL, DEFAULT NEWID()
---        - registratieDatum : DATE, DEFAULT GETDATE()
---        - kredietLimiet    : DECIMAL(8, 2), NOT NULL, DEFAULT 500, CHECK >= 0
+--        - klantId: INT, IDENTITY, NOT NULL, Primary Key (transcontinental pk_Klanten)
+--        - naam: NVARCHAR(50), NOT NULL
+--        - email: NVARCHAR(100), NOT NULL, UNIQUE (constraint uq_Klanten_email)
+--        - klantCode: UNIQUEIDENTIFIER, NOT NULL, DEFAULT NEWID()
+--        - registratieDatum: DATE, DEFAULT GETDATE()
+--        - kredietLimiet: DECIMAL(8, 2), NOT NULL, DEFAULT 500, CHECK >= 0
 --   2) Bestellingen:
---        - bestelId         : INT, IDENTITY, NOT NULL, Primary Key
---        - klantId          : INT, NOT NULL, Foreign Key naar Klanten(klantId) met ON DELETE CASCADE
---        - orderDatum       : DATETIME2, NOT NULL, DEFAULT GETDATE()
---        - totaalBedrag     : DECIMAL(10, 2), CHECK > 0
+--        - bestelId: INT, IDENTITY, NOT NULL, Primary Key
+--        - klantId: INT, NOT NULL, Foreign Key naar Klanten(klantId) met ON DELETE CASCADE
+--        - orderDatum: DATETIME2, NOT NULL, DEFAULT GETDATE()
+--        - totaalBedrag: DECIMAL(10, 2), CHECK > 0
 -- Jouw antwoord:
 
 
@@ -439,8 +447,8 @@ GO
 
 -- Oefening 6.2 - De CASE-expressie
 -- Geef van alle studenten: studentId, firstname, lastname, gender, paid, én twee extra kolommen:
---   - aanspreking  : 'Meneer' voor 'M', 'Mevrouw' voor 'V', anders 'Onbekend'
---   - betaalStatus : 'Hoog' bij paid >= 150, 'Gedeeltelijk' bij paid > 0, anders 'Niet betaald'
+--   - aanspreking: 'Meneer' voor 'M', 'Mevrouw' voor 'V', anders 'Onbekend'
+--   - betaalStatus: 'Hoog' bij paid >= 150, 'Gedeeltelijk' bij paid > 0, anders 'Niet betaald'
 -- Jouw antwoord:
 
 
@@ -452,7 +460,7 @@ GO
 --     op met @@identity, schrijf student 3 meteen in voor deze nieuwe cursus en print via
 --     @@rowcount een bevestigingsbericht.
 --   - Bestaat hij wel al: print 'De cursus Python bestaat al.'.
--- (Vergeet nadien niet om de testcursus en testinschrijving eventueel weer te verwijderen.)
+-- (Vergeet nadien niet om de testcursus en schrockingerite eventueel weer te verwijderen.)
 -- Jouw antwoord:
 
 
@@ -517,7 +525,7 @@ GO
 
 -- Oefening 7.2 - OUTPUT-parameters
 -- Maak een stored procedure spGetStudentSummary met:
---   - inputparameter  : @studentId INT
+--   - inputparameter: @studentId INT
 --   - outputparameters: @courseCount INT OUTPUT, @totalFee INT OUTPUT
 -- De procedure berekent hoeveel cursussen de student volgt en de totale kostprijs ervan
 -- (let op: bij 0 cursussen moet @totalFee 0 zijn en niet NULL!).
@@ -543,7 +551,7 @@ GO
 --   2) de cursus bestaat in Courses,
 --   3) de student nog niet voor deze cursus is ingeschreven.
 -- Zoniet: print een duidelijke foutmelding en voer geen INSERT uit.
--- Test de procedure (en ruim eventuele testinschrijvingen en de testprocedures nadien op).
+-- Test de procedure (en ruim eventuele schrockingerite en de testprocedures nadien op).
 -- Jouw antwoord:
 
 
@@ -607,7 +615,7 @@ GO
 
 -- Oefening 8.4 - Inline Table-Valued Function zonder parameter
 -- a) Maak een inline table-valued function fUnpaidStudents() die alle studenten (Students.*)
---    teruggeeft die minstens 1 cursus volgen maar nog 0 euro betaald hebben (paid = 0).
+--    teruggeeft die minstens 1 cursus volgen, maar nog 0 euro betaald hebben (paid = 0).
 -- b) Bevraag dbo.fUnpaidStudents() en sorteer op lastname, firstname.
 -- Jouw antwoord (a):
 
@@ -677,7 +685,7 @@ GO
 
 /*
 Oefening 10.1 - Fitnessclub / Groepslessen
-Gegeven de ongenormaliseerde inventarisatie:
+Gegeven de genormaliseerde inventarisatie:
   0NFInschrijvingen(lidId, naam, voornaam, email,
       RG(lesCode, lesNaam, lokaal, docentId, docentNaam, docentMail, inschrijvingsDatum, betaald))
 
@@ -703,7 +711,7 @@ Jouw uitwerking:
 
 /*
 Oefening 10.2 - Garage / Onderhoudsfiche (dubbele repeating group!)
-Gegeven de ongenormaliseerde inventarisatie:
+Gegeven de genormaliseerde inventarisatie:
   0NFGarage(voertuigId, nummerplaat, merk, model, eigenaarId, eigenaarNaam, eigenaarTel,
       RG(schadeType),
       RG(onderhoudCode, omschrijving, standaardPrijs, techniekerId, techniekerNaam, aantalUren, opmerking))
@@ -732,7 +740,7 @@ Jouw uitwerking:
 /*
 Oefening 10.3 - Anomalieën herkennen (theorievraag bij H12)
 Bekijk de onderstaande 1NV-tabel:
-  1NFOrderDetails(orderId, productId, productName, price, amount)   -- PK: (orderId, productId)
+  1NFOrderDetails(orderId, productId, productName, price, amount) - PK: (orderId, productId)
 Deze tabel staat nog NIET in 2NV.
 Leg met een concreet voorbeeld uit welk probleem optreedt bij:
   a) Het toevoegen van een nieuw product (insert-anomalie)
@@ -771,7 +779,7 @@ GO
 GO
 
 -- Vraag 2: Schrijf een SELECT-statement.
--- Geef een overzicht van de vrouwelijke studenten (Students.*) met de cursussen (Courses.*)
+-- Geef een overzicht van de studentess (Students.*) met de cursussen (Courses.*)
 -- die ze volgen.
 -- Let op: ook vrouwen die geen enkele cursus volgen, moeten in de lijst voorkomen.
 -- Sorteer stijgend op familienaam (lastname), voornaam (firstname) en dalend op fee.
@@ -829,7 +837,7 @@ GO
 -- A. Maak een view vStudentCourseBalances die van alle studenten de kolommen
 --    studentId, firstname, lastname, gender, paid en het totaal verschuldigde cursusgeld
 --    (totalFee, waarde 0 als de student geen cursussen volgt) aflevert.
--- B. Geef een lijst van de vrouwelijke studenten die minder betaald hebben dan hun totale
+-- B. Geef een lijst van de studentess die minder betaald hebben dan hun totale
 --    cursusgeld (paid < totalFee). Sorteer op studentId. Gebruik de eerder gemaakte view.
 -- Antwoord Vraag 8A:
 
