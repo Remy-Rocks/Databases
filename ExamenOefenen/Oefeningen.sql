@@ -41,10 +41,25 @@
 --   d) Refererende / vreemde sleutel (FK)
 -- Geef voor elke sleutelsoort een concreet voorbeeld uit de databank Library of GradSchool.
 -- Antwoord:
---   a) ...
---   b) ...
---   c) ...
---   d) ...
+--   a) PRIMAIRE-SLEUTEL:
+--      is een kolom (of een combinatie van een aantal kolommen) uit die tabel gebruikt kan worden.
+--      Die tabel moet een waarde hebben en mag geen duplicaten hebben
+--      Voorbeeld: employeeNumber in Employees, functionName in Functions, branchName in Branches
+    
+--   b) KANDIDAAT-SLEUTEL:
+--      tabellen bezitten meer dan 1 kolom (of een combinatie van kolommen) die aangewezen kunnen
+--      worden als de primaire sleutel. Ze bezitten allemaal de eigenschappen van een primaire sleutel. Deze
+--      kolommen (of combinatie) worden kandidaat-sleutels genoemd. Slechts 1 daarvan wordt echter
+--      aangewezen als de primaire sleutel.
+--   c) ALTERNATIEVE-SLEUTEL:
+--      Een kandidaat-sleutel die niet de primaire sleutel van een tabel vormt, wordt een alternatieve sleutel.
+--      Een tabel heeft 0 of meer alternatieve sleutels die kunnen gedefinieerd als primaire sleutel.
+--      Het begrip kandidaat-sleutel is dus de verzameling van alle primaire en alternatieve sleutels.
+--   d) REFERERENDE-SLEUTEL:
+--      Is een kolom (of een combinatie van kolommen) in een tabel waarvan de populatie
+--      een deelverzameling is van de populatie van de primaire sleutel van een (andere) tabel.
+--      Oftewel een foreign key (FK).
+--      Met de FK kunnen we koppelingen of relaties gaan maken tussen 2 of meerdere tabellen.
 
 
 -- Oefening 1.2 - SQL Server datatypes kiezen (H03)
