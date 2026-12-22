@@ -124,11 +124,15 @@ GO
 -- b) Schrijf een tweede query die alle boeken sorteert op bookId oplopend,
 --    de eerste 5 boeken overslaat en enkel de volgende 5 boeken (6 t.e.m. 10) toont.
 -- Jouw antwoord (a):
-
-
+select top 2 with ties *
+from Books B
+order by B.yearPublication
 -- Jouw antwoord (b):
-
-
+select *
+from Books B
+order by B.bookId
+offset 5 rows
+fetch next 5 rows only
 GO
 
 -- Oefening 2.2 - WHERE met LIKE-wildcards (_ en %), IN en haakjes
@@ -136,7 +140,12 @@ GO
 -- waarvan de voornaam uit exact 4 tekens bestaat OF de familienaam begint met 'Van'.
 -- Let op de voorrang van AND en OR!
 -- Jouw antwoord:
-
+select *
+from Customers C
+where C.residence in('Brugge','Gent')
+and C.firstname like '____'
+or C.lastname like 'Van%'
+order by lastname,firstname
 
 GO
 
