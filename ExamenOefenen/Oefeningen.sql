@@ -248,7 +248,12 @@ GO
 -- Toon van beide klanten customerId, firstname, lastname en de gedeelde residence.
 -- Zorg dat elk koppel maar één keer voorkomt (geen omgekeerde duplicaten en niet met zichzelf).
 -- Jouw antwoord:
-
+select *
+from Customers C1
+join Customers C2 on C1.residence = C2.residence
+and left(C1.lastname,1) = left(C2.lastname,1)
+and C1.customerId < C2.customerId
+order by C1.residence,C1.lastname,C2.lastname
 
 GO
 
