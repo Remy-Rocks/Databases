@@ -158,6 +158,13 @@ GO
 -- Sorteer alfabetisch op familienaam zonder rekening te houden met spaties.
 -- Jouw antwoord:
 
+select 
+    c.customerId,
+    concat(c.firstname,' ',upper(c.lastname)) as fullName,
+    left(c.lastname, charindex(' ',c.lastname) -1) as firstPartLastname
+from Customers c
+where charindex(' ',c.lastname) > 0
+order by replace(c.lastname, ' ',''),c.firstname;
 
 GO
 
@@ -169,7 +176,14 @@ GO
 --   - monthsAgo: het aantal maanden geleden dat het boek werd uitgeleend t.o.v. vandaag
 -- Sorteer chronologisch (oudste uitleendatum bovenaan).
 -- Jouw antwoord:
-
+select 
+    lendingId,
+    bookId,
+    convert(varchar(10),lendingDate,105) as formattedDate,
+    datediff(month,lendingDate,getdate()) as monthsAgo
+from Lendings
+where month(lendingDate) in(5,9)
+order by lendingDate
 
 GO
 
@@ -177,7 +191,10 @@ GO
 -- Geef alle auteurs (Authors.*) waarvan de familienaam klinkt als 'Claes',
 -- samen met hun soundex-code als kolom soundexCode.
 -- Jouw antwoord:
-
+select *, soundex(lastname) as soundexCode
+from Authors
+where difference(lastname,'Claes') = 4
+order by lastname,firstname
 
 GO
 
@@ -190,6 +207,16 @@ GO
 -- Toon enkel de categorieën waarin minstens 8 boeken zijn uitgegeven.
 -- Sorteer dalend op numberOfBooks.
 -- Jouw antwoord:
+select 
+    c.category,
+    count(b.bookId) as numberOfBooks,
+    min(b.yearPublication) as oldestYear,
+    max(b.yearPublication) as newestYear
+from Categories c
+join Books b on c.categoryId = b.categoryId
+group by c.category,c.category
+having count(b.bookId) >= 8
+order by numberOfBooks desc 
 
 
 GO
@@ -199,8 +226,20 @@ GO
 -- Toon: lendingDate, title, auteur (A.firstname, A.lastname), publisher en residence van de klant.
 -- Sorteer dalend op lendingDate en bij gelijke datum stijgend op title.
 -- Jouw antwoord:
-
-
+select
+    L.lendingDate,
+    B.title,
+    A.firstname,
+    A.lastname,
+    P.publisher,
+    C.residence
+from Lendings L
+join Books B on L.bookId = B.bookId
+join Authors A on B.authorId = A.authorId
+join Publishers P on B.publisherId = P.publisherId
+join Customers C on L.customerId = C.customerId
+where year(L.lendingDate) in(2017,2020)
+order by lendingDate desc,b.title
 GO
 
 -- Oefening 2.8 - Self-join (JOIN op dezelfde tabel)
